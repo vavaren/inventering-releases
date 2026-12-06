@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Inventering · Nedladdningar</title>
+  <link rel="stylesheet" href="downloads.css">
+  <script src="releases.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Inventering</h1>
+      <p>Installerare och versioner</p>
+    </header>
+    <div class="downloads">
+      <nav id="versions" aria-label="Versioner">
+        <button type="button" aria-pressed="true" aria-controls="version">Senaste</button>
+      </nav>
+      <section id="version" aria-labelledby="selected-version">
+        <p id="release-date" class="date" hidden></p>
+        <h2 id="selected-version">Senaste versionen</h2>
+        <div id="installer">
+          <a class="download" href="https://github.com/vavaren/inventering-releases/releases/latest/download/Installera-Inventering.zip">Ladda ner installeraren</a>
+          <p>Apple Silicon · Windows x64</p>
+          <ol>
+            <li>Packa upp zip-filen.</li>
+            <li>Öppna <code>.command</code> på Mac eller <code>.cmd</code> på Windows.</li>
+            <li>Välj <strong>Läsare</strong> eller <strong>Centralserver</strong>.</li>
+          </ol>
+        </div>
+        <div id="release-notes" hidden></div>
+        <p id="versions-status" role="status" hidden></p>
+      </section>
+    </div>
+    <footer><a href="https://github.com/vavaren/inventering-releases/releases">Releaser på GitHub</a></footer>
+  </main>
+</body>
+</html>
