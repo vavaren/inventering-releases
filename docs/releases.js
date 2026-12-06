@@ -9,7 +9,7 @@ const notes = document.querySelector("#release-notes");
 const status = document.querySelector("#versions-status");
 let latestRelease;
 
-function showVersion(button, latestRelease, release) {
+function showVersion(button, latest, release) {
   versions.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
   button.setAttribute("aria-pressed", "true");
   heading.textContent = release?.tag_name || (latest ? `Senaste versionen · ${latest.tag_name}` : "Senaste versionen");

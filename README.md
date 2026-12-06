@@ -1,6 +1,6 @@
 # Inventering
 
-[Hämta Installera Inventering](https://github.com/vavaren/inventering-releases/releases/latest/download/Installera-Inventering.zip)
+[Öppna nedladdningssidan](https://vavaren.github.io/inventering-releases/)
 
 Packa upp och öppna `Installera-Inventering.command` på Mac eller `Installera-Inventering.cmd` på Windows. Välj Läsare eller Centralserver. Startinstalleraren hämtar senaste paketet för din dator.
 
