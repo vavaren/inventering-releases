@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+{%- for release in site.github.releases -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {
+    "tag_name": {{ release.tag_name | jsonify }},
+    "published_at": {{ release.published_at | jsonify }},
+    "draft": {{ release.draft | jsonify }},
+    "prerelease": {{ release.prerelease | jsonify }},
+    "body": {{ release.body | jsonify }}
+  }
+{%- endfor -%}
+]

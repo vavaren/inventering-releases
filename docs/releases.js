@@ -1,5 +1,5 @@
 const repository = "https://github.com/vavaren/inventering-releases";
-const releasesEndpoint = "https://api.github.com/repos/vavaren/inventering-releases/releases";
+const releasesEndpoint = "./releases.json";
 const versions = document.querySelector("#versions");
 const latestButton = versions.querySelector("button");
 const heading = document.querySelector("#selected-version");
@@ -36,15 +36,14 @@ function showVersion(button, latest, release) {
 }
 
 async function getReleases() {
-  const request = await fetch(`${releasesEndpoint}?per_page=100`);
+  const request = await fetch(releasesEndpoint);
   if (!request.ok) throw new Error("Release list unavailable");
   return (await request.json()).filter((release) => !release.draft && !release.prerelease);
 }
 
 latestButton.addEventListener("click", () => showVersion(latestButton, latestRelease));
-getReleases().then(async (releases) => {
-  const response = await fetch(`${releasesEndpoint}/latest`).catch(() => null);
-  latestRelease = response?.ok ? await response.json() : releases[0];
+getReleases().then((releases) => {
+  latestRelease = releases[0];
   for (const release of releases) {
     const button = document.createElement("button");
     button.type = "button";
@@ -56,6 +55,6 @@ getReleases().then(async (releases) => {
   }
   showVersion(latestButton, latestRelease);
 }).catch(() => {
-  status.textContent = "Versionslistan kunde inte hämtas. Länken till installeraren fungerar fortfarande.";
+  status.textContent = "Se alla publicerade versioner via Releaser på GitHub nedan.";
   status.hidden = false;
 });
