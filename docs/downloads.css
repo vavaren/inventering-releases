@@ -9,6 +9,7 @@ main { width: min(100% - 2.5rem, 44rem); margin: clamp(2.5rem, 10vw, 6rem) auto 
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); letter-spacing: -.075em; line-height: 1.05; }
 header p { color: #405951; margin-top: .5rem; }
+.guide { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-top: 1.5rem; }
 .downloads {
   margin-top: 2rem;
   background: #fff;
